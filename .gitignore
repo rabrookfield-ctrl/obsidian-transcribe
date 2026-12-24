@@ -1,0 +1,42 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+*.map
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Editor/IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Never publish vault settings, recordings or transcription output.
+.obsidian/
+data.json
+Recordings/
+Transcripts/
+*.stt.json
+*.flagged.txt
+*.refine-input.txt
+*.refined.txt
+*.request-ids.json
+
+# TypeScript incremental builds
+*.tsbuildinfo

@@ -1,0 +1,10 @@
+{
+  "id": "obsidian-transcribe",
+  "name": "Obsidian Transcribe",
+  "version": "1.0.0",
+  "minAppVersion": "1.5.0",
+  "description": "Record audio, transcribe with OpenAI logprobs, flag low-confidence tokens, refine, and insert into notes. Desktop + Mobile safe.",
+  "author": "ChatGPT & RA Brookfield",
+  "authorUrl": "https://naturalplaceblog.com",
+  "isDesktopOnly": false
+}
