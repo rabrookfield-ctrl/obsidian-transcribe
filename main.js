@@ -914,10 +914,17 @@ var ObsidianTranscribePlugin = class extends import_obsidian5.Plugin {
   async onload() {
     await this.loadSettings();
     this.addSettingTab(new ObsidianTranscribeSettingTab(this.app, this));
-    const ribbon = this.addRibbonIcon("mic", "Obsidian Transcribe", () => {
+    const recordAndTranscribe = () => {
       void this.startRibbonRecordingFlow();
-    });
+    };
+    const ribbon = this.addRibbonIcon("mic", "Obsidian Transcribe", recordAndTranscribe);
     ribbon.addClass("obsidian-transcribe-ribbon");
+    this.addCommand({
+      id: "record-and-transcribe",
+      name: "Record & transcribe",
+      icon: "mic",
+      callback: recordAndTranscribe
+    });
     this.registerEvent(
       this.app.workspace.on("file-menu", (menu, file) => {
         if (!(file instanceof import_obsidian5.TFile)) return;

@@ -56,11 +56,19 @@ export default class ObsidianTranscribePlugin extends Plugin {
     await this.loadSettings();
     this.addSettingTab(new ObsidianTranscribeSettingTab(this.app, this));
 
-    // Ribbon mic button
-    const ribbon = this.addRibbonIcon("mic", "Obsidian Transcribe", () => {
+    const recordAndTranscribe = () => {
       void this.startRibbonRecordingFlow();
-    });
+    };
+
+    // Keep the original ribbon button and expose the same action to mobile navigation.
+    const ribbon = this.addRibbonIcon("mic", "Obsidian Transcribe", recordAndTranscribe);
     ribbon.addClass("obsidian-transcribe-ribbon");
+    this.addCommand({
+      id: "record-and-transcribe",
+      name: "Record & transcribe",
+      icon: "mic",
+      callback: recordAndTranscribe,
+    });
 
     // File explorer context menu
     this.registerEvent(
